@@ -1,18 +1,33 @@
-# OAC-Kirby-Assembly
+# Kirby Game
 
-Kirby's Adventure style game written in RISC-V assembly, made as a project for the Computer Organization and Architecture (OAC) course at UnB.
+A Kirby's Adventure style platformer written in RISC-V assembly (RV32IM), made as a project for the Computer Organization and Architecture (OAC) course at UnB.
 
-![Gameplay](docs/gameplay.gif)
+<img src="docs/gameplay.gif" alt="Gameplay" width="100%">
 
-![Title](docs/screenshots/title.png) ![Gameplay](docs/screenshots/gameplay.png) ![Victory](docs/screenshots/victory.png)
+<img src="docs/screenshots/title.png" alt="Title screen" width="100%">
+
+## Features
+
+- 2 levels with scrolling camera and tile collision
+- Walk, jump, float, inhale enemies, swallow them or spit them back as stars
+- 3 enemy types (walker, jumper, flyer)
+- Boss at the end of level 2
+- Health, lives, score and high score
+- Title, pause, level clear, game over and victory screens
+- Music and sound effects
+- Runs at 30 fps with double buffering
 
 ## How to run
 
-Run `run.bat`, or:
+On Windows, clone the repo and run `run.bat`, or:
 
 ```
+git clone https://github.com/panpanpurin/kirby-game.git
+cd kirby-game
 tools\fpgrars-x86_64-pc-windows-gnu.exe main.asm
 ```
+
+The FPGRARS simulator is already in `tools/`.
 
 ## Controls
 
@@ -24,7 +39,9 @@ tools\fpgrars-x86_64-pc-windows-gnu.exe main.asm
 | s | swallow / stop floating |
 | p or Esc | pause |
 
-Kirby has 6 health and 3 lives. Swallowing an enemy gives 100 points, killing one with a star 200, and reaching the door 1000. There are 2 levels. At the end of level 2 there is a boss: inhale its fireballs and spit them back as stars (6 hits). The door only opens after it's beaten.
+Kirby has 6 health and 3 lives. Swallowing an enemy gives 100 points, killing one with a star 200, and reaching the door 1000.
+
+At the end of level 2 there is a boss. Inhale its fireballs and spit them back as stars, it takes 6 hits. The door only opens after it's beaten.
 
 ## Folders
 
@@ -35,7 +52,7 @@ data/      maps, sprites and enemy lists (.s)
 lib/       course library (MACROSv24.s, SYSTEMv24.s)
 assets/    .bmp images and their .mif/.bin
 tools/     FPGRARS and image converters
-docs/      screenshots and gif
+docs/      README images
 ```
 
 | File | |
@@ -52,7 +69,7 @@ docs/      screenshots and gif
 | src/audio.s | music and sound effects |
 | src/render.s | map, sprite and rectangle drawing |
 
-## Images
+## Editing images
 
 Images are in `assets/`. After editing one, convert it with:
 
@@ -62,7 +79,7 @@ tools\convert_images.bat kirby_sheet
 
 This writes `data/kirby_sheet.s` and the .mif/.bin files. Without a name it converts everything. The image width has to be a multiple of 4.
 
-- `level1_collision.bmp`: 1 pixel = one 8x8 tile. Black is empty, white is solid, red is the door.
+- `level1_collision.bmp`, `level2_collision.bmp`: 1 pixel = one 8x8 tile. Black is empty, white is solid, red is the door.
 - `kirby_sheet.bmp`: 13 frames of 16x16 stacked vertically (idle, blink, walk x4, jump, fall, float x2, inhale, full, hurt). Draw facing right. Color RGB(109, 145, 170) is transparent.
 - `enemies_sheet.bmp`: walker x2, jumper x2, flyer x2, fireball x2, poof.
 - `boss_sheet.bmp`: 32x32 frames: idle, jump, hurt.
