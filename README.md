@@ -4,8 +4,6 @@ Kirby's Adventure style game written in RISC-V assembly, made as a project for t
 
 ![Gameplay](docs/gameplay.gif)
 
-![Boss fight](docs/boss.gif)
-
 ![Title](docs/screenshots/title.png) ![Gameplay](docs/screenshots/gameplay.png) ![Victory](docs/screenshots/victory.png)
 
 ## How to run
@@ -37,7 +35,7 @@ data/      maps, sprites and enemy lists (.s)
 lib/       course library (MACROSv24.s, SYSTEMv24.s)
 assets/    .bmp images and their .mif/.bin
 tools/     FPGRARS and image converters
-docs/      screenshots and gifs
+docs/      screenshots and gif
 ```
 
 | File | |
